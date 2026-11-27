@@ -15,9 +15,26 @@ Built from PVSC's public open data. Not affiliated with PVSC.
 > Licence – PVSC & Participating Municipalities
 > ([licence](https://www.pvsc.ca/en/home/datazone/datazone-license.aspx)).
 
+## How it works
+
+`GET /v1/house?address=…` passes, in order:
+
+1. **Identity**: the request must be signed with a Self Agent ID key; the Desk checks the
+   signature over the raw request and the Self registry (human-backed, fresh proof).
+   [`src/gate/identity.ts#L37`](src/gate/identity.ts#L37). Unsigned or unverified → 403.
+2. **One allowance per person**, shared by all of that person's agents (keyed by the Self
+   nullifier): [`src/gate/limit.ts`](src/gate/limit.ts). Used up → 429.
+3. **Payment**: US$0.01 over x402 on Celo ([`src/payment.ts`](src/payment.ts)). A miss
+   (404) is never charged.
+4. **The answer** ([`src/lookup.ts`](src/lookup.ts)).
+
+Call it from your own agent: [`agents/README.md`](agents/README.md).
+Agents can read `/llms.txt` and `/openapi.json`.
+
 ## Status
 
-Work in progress. Deadline Mon 7 Dec 2026, 09:00 GMT.
+Built and tested; test-network run, deploy and mainnet registration in progress.
+Deadline Mon 7 Dec 2026, 09:00 GMT.
 
 ## Docs
 
@@ -28,6 +45,8 @@ Work in progress. Deadline Mon 7 Dec 2026, 09:00 GMT.
 | `docs/hackathon-rules.md` | The track's requirements and judging |
 | `docs/sponsor-reference.md` | Technical facts from the Celo, Self, x402 and ERC-8004 docs |
 | `docs/data-source.md` | The Nova Scotia data, its licence and the attribution line |
+| `docs/spike-findings.md` | How Self signing and x402 payment fit together (and the one adapter needed) |
+| `docs/submission.md` | The track's submission fields |
 
 ## Run it
 

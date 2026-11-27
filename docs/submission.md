@@ -1,0 +1,46 @@
+# Submission: Verified Agent Payments (Self Agent ID track)
+
+Fill in as each step is done. Every field below is something the track asks for.
+
+| Field | Value |
+|---|---|
+| Repository | https://github.com/maxbaker729/halifax-agent-desk |
+| Live service | _(PUBLIC_URL, after deploy)_ |
+| Self Agent ID of the verified buyer agent (mainnet) | _(agentId)_ → https://agent-api.self.xyz/api/agent/info/42220/_id_ |
+| ERC-8004 identity of the Desk (mainnet) | _(agentId)_ → https://8004scan.io/agents/celo/_id_ |
+| ERC-8004 registration tx (with attribution tag) | _(hash)_ |
+| x402 settlement through Celo's facilitator | _(hash)_ |
+| PayTo address registered on loops.house | _(address)_ |
+| Identity check, file and line | [`src/gate/identity.ts#L37`](https://github.com/maxbaker729/halifax-agent-desk/blob/main/src/gate/identity.ts#L37) |
+| Per-person limit shared across agents | [`src/gate/limit.ts`](https://github.com/maxbaker729/halifax-agent-desk/blob/main/src/gate/limit.ts) (keyed by the Self nullifier) |
+| Demo video | _(link)_ |
+| X post (tags @selfxyz and @Celo) | _(link)_ |
+| Real user | _(who, how reached, their agentId or wallet, the tx)_ |
+
+## How identity changes what the Desk does
+
+1. **Unsigned or unverified agent → 403**, before any price is shown
+   (`SelfAgentVerifier`: signature over the raw request, then the registry: human-backed,
+   fresh proof).
+2. **Verified agent → 402 with the price**, pays US$0.01 over x402, gets the answer.
+3. **Same person, any number of agents → one shared daily allowance**, keyed by the
+   person's Self nullifier → 429 when used up.
+4. A miss (no account at the address) → 404, never charged (x402 settles only after a
+   successful answer).
+
+Note for judges: the verifier runs with `.sybilLimit(10)`, not 0, because Self's SDK
+reads the person's nullifier (which keys the shared limit) only when its per-person cap
+is on; 10 is Self's own mainnet maximum, so the cap refuses nobody. See
+`docs/spike-findings.md`.
+
+## Self-check against the rules (re-read loops.house before submitting)
+
+- [ ] Celo mainnet
+- [ ] Self agentId submitted and `isVerified: true`
+- [ ] At least one x402 payment hash through Celo's facilitator
+- [ ] File and line of the identity check
+- [ ] Demo shows the verified agent paying and the unverified one refused; two agents of one person share the limit
+- [ ] ERC-8004 identity
+- [ ] Attribution tag on every transaction our code sends; PayTo registered
+- [ ] Public repo; code written from 20 Nov
+- [ ] X post by Max with clip, repo link, @selfxyz, @Celo
