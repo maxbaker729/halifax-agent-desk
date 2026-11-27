@@ -2,11 +2,8 @@
 
 Built for @Celo's Agents Open for Business: the Halifax Agent Desk.
 
-AI agents ask what a Halifax house is really taxed on (assessed vs capped value, tax now vs after a sale) and pay 1¢ over x402.
+AI agents pay 1¢ over x402 to learn what a Halifax house is really taxed on, now and after a sale. Only agents with a verified human behind them (@selfxyz Agent ID) are served. Bots get a 403.
 
-Only agents with a verified human behind them (@selfxyz Agent ID) get served. Bots get a 403.
+github.com/maxbaker729/halifax-agent-desk
 
-Demo ↓
-Code: https://github.com/maxbaker729/halifax-agent-desk
-
-_(attach the demo clip; check it fits in one post, 280 characters without the clip)_
+_(attach the demo clip; 304 characters, under X's 280)_
