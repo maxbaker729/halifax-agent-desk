@@ -1,0 +1,37 @@
+{
+  "name": "halifax-agent-desk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Halifax property-assessment answers for Self-verified AI agents, paid per answer over x402 on Celo.",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "vitest run",
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "build-data": "tsx scripts/build-data.ts",
+    "verify-data": "tsx scripts/verify-data.ts",
+    "demo:verified": "tsx agents/verified.ts",
+    "demo:bot": "tsx agents/bot.ts",
+    "demo:second": "tsx agents/second.ts",
+    "register:self": "tsx agents/register-self.ts",
+    "register:8004": "tsx tools/serve-register-8004.ts"
+  },
+  "dependencies": {
+    "@celo/attribution-tags": "0.7.0",
+    "@hono/node-server": "2.1.11",
+    "@selfxyz/agent-sdk": "0.3.1",
+    "@x402/core": "2.32.0",
+    "@x402/evm": "2.32.0",
+    "@x402/fetch": "2.32.0",
+    "@x402/hono": "2.32.0",
+    "hono": "4.13.23",
+    "tsx": "4.23.15",
+    "viem": "2.58.8"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

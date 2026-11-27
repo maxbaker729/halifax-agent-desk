@@ -1,0 +1,17 @@
+# secrets: never commit
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+# build output and data
+node_modules/
+dist/
+data/*.db
+data/*.db-*
+logs/
+.DS_Store
+.superpowers/
+
+# Max's personal checklist and planning pages (never public)
+private/
