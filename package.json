@@ -4,7 +4,9 @@
   "private": true,
   "description": "Halifax property-assessment answers for Self-verified AI agents, paid per answer over x402 on Celo.",
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "test": "vitest run",
     "dev": "tsx watch src/server.ts",
@@ -15,7 +17,8 @@
     "demo:bot": "tsx agents/bot.ts",
     "demo:second": "tsx agents/second.ts",
     "register:self": "tsx agents/register-self.ts",
-    "register:8004": "tsx tools/serve-register-8004.ts"
+    "register:8004": "tsx tools/serve-register-8004.ts",
+    "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
     "@celo/attribution-tags": "0.7.0",
