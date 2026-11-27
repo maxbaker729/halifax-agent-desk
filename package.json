@@ -18,7 +18,8 @@
     "demo:second": "tsx agents/second.ts",
     "register:self": "tsx agents/register-self.ts",
     "register:8004": "tsx tools/serve-register-8004.ts",
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "tsc --noEmit -p .",
+    "make:testnet-payer": "tsx agents/testnet-payer.ts"
   },
   "dependencies": {
     "@celo/attribution-tags": "0.7.0",
