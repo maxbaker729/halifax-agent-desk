@@ -1,0 +1,34 @@
+# Fly.io: one always-on machine in Montreal (closest region to Halifax).
+app = "halifax-agent-desk"
+primary_region = "yul"
+
+[build]
+
+[env]
+  X402_NETWORK = "testnet"
+  DAILY_LIMIT = "100"
+  PUBLIC_URL = "https://halifax-agent-desk.fly.dev"
+  ATTRIBUTION_CODES = "celo_c50b371fcb62"
+
+# The decision log survives restarts and redeploys.
+[[mounts]]
+  source = "desk_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    grace_period = "20s"
+    interval = "30s"
+    timeout = "5s"
+    method = "GET"
+    path = "/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

@@ -1,0 +1,9 @@
+# Only what the Dockerfile copies goes to the builder. Never keys.
+*
+!package.json
+!package-lock.json
+!src
+!src/**
+!public
+!public/**
+!data/halifax.db
