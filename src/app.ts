@@ -59,7 +59,7 @@ export function createApp({ config, db, verifier, facilitator }: Deps): Hono {
     return c.json({ matched: a.match_count > 0, count: a.match_count, match_type: a.match_type });
   });
 
-  app.get("/api/recent", (c) => c.json({ network: config.network, decisions: recentDecisions(config.logPath, 50) }));
+  app.get("/api/recent", (c) => c.json({ network: config.network, ids: config.ids, decisions: recentDecisions(config.logPath, 50) }));
   app.get("/health", (c) => c.json({ ok: true, properties: Number(m.properties), tax_year: Number(m.current_tax_year), network: config.network, built_at: m.built_at }));
   app.get("/llms.txt", (c) => c.text(llmsTxt(config)));
   app.get("/openapi.json", (c) => c.json(openapi(config)));

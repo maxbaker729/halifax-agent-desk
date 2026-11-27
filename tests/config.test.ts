@@ -35,6 +35,11 @@ describe("loadConfig", () => {
     expect(() => loadConfig({ ...base, X402_NETWORK: "celo" })).toThrow(/X402_NETWORK/);
   });
 
+  it("public_ids_optional", () => {
+    expect(loadConfig(base).ids).toEqual({ desk8004: null, buyerSelf: null });
+    expect(loadConfig({ ...base, DESK_AGENT_ID: "12", BUYER_AGENT_ID: "34" }).ids).toEqual({ desk8004: "12", buyerSelf: "34" });
+  });
+
   it("daily_limit_default_100", () => {
     expect(loadConfig(base).dailyLimit).toBe(100);
     expect(loadConfig({ ...base, DAILY_LIMIT: "2" }).dailyLimit).toBe(2);

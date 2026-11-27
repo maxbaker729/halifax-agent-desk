@@ -14,6 +14,8 @@ export type Config = {
   publicUrl: string;
   attributionCodes: string[];
   selfNetwork: Network;
+  /** Public on-chain IDs shown on the landing page once registered. */
+  ids: { desk8004: string | null; buyerSelf: string | null };
 };
 
 type Env = Record<string, string | undefined>;
@@ -59,5 +61,6 @@ export function loadConfig(env: Env = process.env): Config {
     publicUrl: (env.PUBLIC_URL?.trim() || "http://localhost:8787").replace(/\/$/, ""),
     attributionCodes: (env.ATTRIBUTION_CODES ?? "").split(",").map((s) => s.trim()).filter(Boolean),
     selfNetwork: network(env.SELF_NETWORK, "SELF_NETWORK", net),
+    ids: { desk8004: env.DESK_AGENT_ID?.trim() || null, buyerSelf: env.BUYER_AGENT_ID?.trim() || null },
   };
 }
