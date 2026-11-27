@@ -9,8 +9,8 @@
   },
   "scripts": {
     "test": "vitest run",
-    "dev": "tsx watch src/server.ts",
-    "start": "tsx src/server.ts",
+    "dev": "node --env-file-if-exists=.env --import tsx --watch src/server.ts",
+    "start": "node --env-file-if-exists=.env --import tsx src/server.ts",
     "build-data": "tsx scripts/build-data.ts",
     "verify-data": "tsx scripts/verify-data.ts",
     "demo:verified": "tsx agents/verified.ts",
