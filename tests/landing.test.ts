@@ -47,4 +47,11 @@ describe("landing page", () => {
     expect(body.ids).toEqual({ desk8004: "12", buyerSelf: "34" });
     expect(body.network).toBe("mainnet");
   });
+
+  it("agent_registration_served", async () => {
+    const app = createApp({ config: loadConfig({ ...env, PUBLIC_URL: "https://desk.example" }), db, verifier: noVerify, facilitator: noFacilitator });
+    const j = await (await app.request("http://desk.test/agent-registration.json")).json();
+    expect(j.type).toBe("https://eips.ethereum.org/EIPS/eip-8004#registration-v1");
+    expect(j.services[0]).toEqual({ name: "web", endpoint: "https://desk.example" });
+  });
 });

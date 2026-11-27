@@ -12,6 +12,7 @@ import { dailyLimit } from "./gate/limit.js";
 import { logDecision, recentDecisions, type Decision } from "./log.js";
 import { lookupHouse } from "./lookup.js";
 import { paymentGate } from "./payment.js";
+import { registrationJson } from "./registration.js";
 
 declare module "hono" {
   interface ContextVariableMap {
@@ -63,6 +64,7 @@ export function createApp({ config, db, verifier, facilitator }: Deps): Hono {
   app.get("/health", (c) => c.json({ ok: true, properties: Number(m.properties), tax_year: Number(m.current_tax_year), network: config.network, built_at: m.built_at }));
   app.get("/llms.txt", (c) => c.text(llmsTxt(config)));
   app.get("/openapi.json", (c) => c.json(openapi(config)));
+  app.get("/agent-registration.json", (c) => c.json(registrationJson(config)));
   app.use("/*", serveStatic({ root: "./public" }));
   return app;
 }

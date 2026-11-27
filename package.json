@@ -19,7 +19,8 @@
     "register:self": "tsx agents/register-self.ts",
     "register:8004": "tsx tools/serve-register-8004.ts",
     "typecheck": "tsc --noEmit -p .",
-    "make:testnet-payer": "tsx agents/testnet-payer.ts"
+    "make:testnet-payer": "tsx agents/testnet-payer.ts",
+    "register:8004-testnet": "tsx scripts/register-8004-testnet.ts"
   },
   "dependencies": {
     "@celo/attribution-tags": "0.7.0",
@@ -36,6 +37,7 @@
   "devDependencies": {
     "@types/node": "26.6.11",
     "typescript": "7.0.2",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "esbuild": "0.28.2"
   }
 }
