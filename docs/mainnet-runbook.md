@@ -4,6 +4,12 @@ Every mainnet step is Max's: he holds the keys, scans the passport and signs. Cl
 checks each step afterwards and records the IDs and hashes in `docs/submission.md`.
 Do these only after the full test-network run works (`docs/testnet-run.md`).
 
+**One agent wallet for the whole event** (loops.house enrollment rule): the address
+entered at submission, the ERC-8004 owner (step 5) and the PayTo (step 6) must all be
+the **same "Hackathon payout" address**, and the score is tied to it. Never register
+the Desk from any other account. The attribution tag is `celo_c50b371fcb62` (issued at
+enrollment; it changes if Max joins a team).
+
 Before starting: the Desk is deployed with its permanent public address
 (`PUBLIC_URL`), because step 5 writes that address on-chain.
 

@@ -4,6 +4,8 @@ Fill in as each step is done. Every field below is something the track asks for.
 
 | Field | Value |
 |---|---|
+| Agent wallet (one for the event: = ERC-8004 owner = PayTo) | _("Hackathon payout" address)_ |
+| Attribution tag (issued at enrollment) | `celo_c50b371fcb62` |
 | Repository | https://github.com/maxbaker729/halifax-agent-desk |
 | Live service | _(PUBLIC_URL, after deploy)_ |
 | Self Agent ID of the verified buyer agent (mainnet) | _(agentId)_ → https://agent-api.self.xyz/api/agent/info/42220/_id_ |
@@ -40,7 +42,7 @@ is on; 10 is Self's own mainnet maximum, so the cap refuses nobody. See
 - [ ] At least one x402 payment hash through Celo's facilitator
 - [ ] File and line of the identity check
 - [ ] Demo shows the verified agent paying and the unverified one refused; two agents of one person share the limit
-- [ ] ERC-8004 identity
+- [ ] ERC-8004 identity, registered from the same agent wallet entered at submission
 - [ ] Attribution tag on every transaction our code sends; PayTo registered
 - [ ] Public repo; code written from 20 Nov
 - [ ] X post by Max with clip, repo link, @selfxyz, @Celo

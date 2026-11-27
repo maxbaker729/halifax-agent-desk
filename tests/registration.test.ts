@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { codeFromRepo, verifyTx } from "@celo/attribution-tags";
+import { verifyTx } from "@celo/attribution-tags";
 import { createWalletClient, custom, encodeAbiParameters, encodeEventTopics, toFunctionSelector, type Hex } from "viem";
 import { celoSepolia } from "viem/chains";
 import { loadConfig } from "../src/config.js";
-import { agentIdFromLogs, IDENTITY_REGISTRY, REGISTRY_ABI, REPO, registerAgent, registrationJson, requireAttribution } from "../src/registration.js";
+import { agentIdFromLogs, IDENTITY_REGISTRY, REGISTRY_ABI, registerAgent, registrationJson, requireAttribution } from "../src/registration.js";
 
 const base = { X402_API_KEY: "k", SELLER_PAY_TO: "0x2222222222222222222222222222222222222222", PUBLIC_URL: "https://desk.example" };
 
+// celo_c50b371fcb62 is the tag loops.house issued to this entry (2026-11-27); it is public.
 describe("ERC-8004 registration", () => {
   it("registration_json_has_endpoint_and_x402", () => {
     const j = registrationJson(loadConfig({ ...base, X402_NETWORK: "mainnet" })) as Record<string, unknown>;
@@ -34,11 +35,6 @@ describe("ERC-8004 registration", () => {
     expect(requireAttribution(loadConfig({ ...base, ATTRIBUTION_CODES: "celo_abc" }))).toEqual(["celo_abc"]);
   });
 
-  it("repo_code_is_the_builders_platform_derivation", () => {
-    expect(REPO).toBe("maxbaker729/halifax-agent-desk");
-    expect(codeFromRepo(REPO)).toBe("celo_ae74106798ee");
-  });
-
   it("register_sends_tagged_register_call_to_the_registry", async () => {
     const sent: { to?: string; data?: Hex; from?: string }[] = [];
     const owner = "0x3333333333333333333333333333333333333333";
@@ -53,12 +49,12 @@ describe("ERC-8004 registration", () => {
         },
       }),
     });
-    const hash = await registerAgent(wallet, "testnet", "https://desk.example/agent-registration.json", ["celo_ae74106798ee"]);
+    const hash = await registerAgent(wallet, "testnet", "https://desk.example/agent-registration.json", ["celo_c50b371fcb62"]);
     expect(hash).toBe("0x" + "cd".repeat(32));
     expect(sent[0].to?.toLowerCase()).toBe(IDENTITY_REGISTRY.testnet.toLowerCase());
     expect(sent[0].data!.startsWith(toFunctionSelector("register(string)"))).toBe(true);
     const tag = await verifyTx({ client: { getTransaction: async () => ({ input: sent[0].data, to: sent[0].to }) }, hash: hash });
-    expect(tag?.codes).toEqual(["celo_ae74106798ee"]);
+    expect(tag?.codes).toEqual(["celo_c50b371fcb62"]);
   });
 
   it("agent_id_from_registered_event", () => {

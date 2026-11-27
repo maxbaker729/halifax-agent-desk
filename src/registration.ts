@@ -4,8 +4,6 @@ import { withAttribution } from "@celo/attribution-tags";
 import { parseEventLogs, type Account, type Chain, type Hex, type Log, type Transport, type WalletClient } from "viem";
 import type { Config, Network } from "./config.js";
 
-export const REPO = "maxbaker729/halifax-agent-desk";
-
 /** Canonical ERC-8004 Identity Registry on Celo (docs.celo.org, 8004 page). */
 export const IDENTITY_REGISTRY: Record<Network, `0x${string}`> = {
   mainnet: "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
