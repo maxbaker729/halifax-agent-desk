@@ -14,6 +14,7 @@ import { IDENTITY_REGISTRY } from "../src/registration.js";
 import { builtPage, tryBot, tryVerified } from "./built-page.js";
 import { outreachPage } from "./outreach-page.js";
 import { demoPage, recent, sceneBot, scenePaid } from "./demo-page.js";
+import { finishPage, reveal, saveXLink } from "./finish-page.js";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
 const PAYOUT = (process.env.SELLER_PAY_TO ?? "") as `0x${string}`;
@@ -74,7 +75,7 @@ li h2 span.t{flex:1}.state{font-size:13px;color:var(--muted);white-space:nowrap}
 button.ghost{background:transparent;color:var(--accent);border:1px solid var(--line);padding:4px 10px;font-size:13px}button:disabled{opacity:.5}
 code{background:var(--code);padding:1px 6px;border-radius:4px;font:13.5px ui-monospace,Menlo,monospace;word-break:break-all}a{color:var(--accent)}.who{font-size:13px;color:var(--muted)}
 </style></head><body><main>
-<h1>Finish the Desk</h1>\n<p><a href="/built"><button>See what you built →</button></a> <a href="/outreach"><button>Send the messages →</button></a></p>
+<h1>Finish the Desk</h1>\n<p><a href="/built"><button>See what you built →</button></a> <a href="/outreach"><button>Send the messages →</button></a> <a href="/finish"><button>Post and submit →</button></a></p>
 <p class="who">Your payout wallet ("Hackathon payout"): <code>${PAYOUT}</code> <button class="ghost" data-copy="${PAYOUT}">Copy</button></p>
 <p class="who">Each step turns green by itself when it's done on the blockchain (checks every few seconds).</p>
 <ol>
@@ -119,6 +120,18 @@ const html = page(bundle.outputFiles[0].text);
 
 createServer(async (req, res) => {
   try {
+    if (req.url === "/finish") {
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+      return res.end(finishPage());
+    }
+    if (req.url?.startsWith("/api/finish/") && req.method === "POST") {
+      let body = "";
+      for await (const chunk of req) body += chunk;
+      const what = req.url.slice("/api/finish/".length);
+      const out = what === "xlink" ? saveXLink(body) : what.startsWith("reveal/") ? reveal(what.slice(7)) : { ok: false };
+      res.writeHead(200, { "content-type": "application/json" });
+      return res.end(JSON.stringify(out));
+    }
     if (req.url === "/demo") {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       return res.end(demoPage());
