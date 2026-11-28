@@ -7,7 +7,7 @@ Fill in as each step is done. Every field below is something the track asks for.
 | Agent wallet (one for the event: = ERC-8004 owner = PayTo) | `0x8f2817786c681A3a7FCf7d8bA68Ba7b502E48F98` ("Hackathon payout") |
 | Attribution tag (issued at enrollment) | `celo_c50b371fcb62` |
 | Repository | https://github.com/maxbaker729/halifax-agent-desk |
-| Live service | _(PUBLIC_URL, after deploy)_ |
+| Live service (Celo mainnet since 2026-11-28) | https://halifax-agent-desk.fly.dev |
 | Self Agent ID of the verified buyer agent (mainnet) | **235** → https://agent-api.self.xyz/api/agent/info/42220/235 (isVerified true, passport, proof fresh to 2027-11-28) |
 | ERC-8004 identity of the Desk (mainnet) | _(agentId)_ → https://8004scan.io/agents/celo/_id_ |
 | ERC-8004 registration tx (with attribution tag) | _(hash)_ |
