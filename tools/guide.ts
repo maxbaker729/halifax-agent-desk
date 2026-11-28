@@ -94,9 +94,11 @@ code{background:var(--code);padding:1px 6px;border-radius:4px;font:13.5px ui-mon
 <p>One MetaMask approval from Hackathon payout (a tiny CELO gas fee). It writes <code>${DESK}/agent-registration.json</code> and the hackathon tag <code>${CODES.join(", ")}</code> on-chain.</p>
 <button id="register">Register the Desk</button><div class="out" id="register-out"></div>
 <div class="detail"></div></li>
-<li id="s-payto"><h2><span class="t">Register your PayTo on loops.house</span><span class="state">…</span></h2>
-<p>On the hackathon page, enter your payout address as the PayTo (and the agent wallet at submission): <code>${short(PAYOUT)}</code> <button class="ghost" data-copy="${PAYOUT}">Copy address</button></p>
-<a href="https://www.loops.house/agents-open-for-business" target="_blank" rel="noopener"><button>Open loops.house</button></a>
+<li id="s-payto"><h2><span class="t">Add your wallet to your hackathon entry (loops.house)</span><span class="state">…</span></h2>
+<p><b>Important:</b> sign in with the <b>same account you enrolled with</b> (GitHub, maxbaker729). If loops.house shows an <b>empty "Step 1 of 2 · Your profile" form</b>, you're in the wrong account: don't fill it in, log out and use GitHub.</p>
+<p>1. <a href="https://www.loops.house/login" target="_blank" rel="noopener"><button>Sign in to loops.house</button></a> → click the <b>GitHub</b> button (cat logo).</p>
+<p>2. <a href="https://www.loops.house/agents-open-for-business" target="_blank" rel="noopener"><button>Open the hackathon</button></a> → open your entry (the button that shows your project).</p>
+<p>3. In the wallet / PayTo field, paste your payout address: <code>${short(PAYOUT)}</code> <button class="ghost" data-copy="${PAYOUT}">Copy address</button> → <b>Save</b>.</p>
 <label><input type="checkbox" id="payto-done"> I've done this</label></li>
 <li id="s-mainnet"><h2><span class="t">Claude switches the Desk to real money</span><span class="state">…</span></h2>
 <p>Tell Claude "switch to mainnet" once steps 1–4 are green.</p><div class="detail"></div></li>
