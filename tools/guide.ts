@@ -95,10 +95,10 @@ code{background:var(--code);padding:1px 6px;border-radius:4px;font:13.5px ui-mon
 <button id="register">Register the Desk</button><div class="out" id="register-out"></div>
 <div class="detail"></div></li>
 <li id="s-payto"><h2><span class="t">Add your wallet to your hackathon entry (loops.house)</span><span class="state">…</span></h2>
-<p><b>Important:</b> sign in with the <b>same account you enrolled with</b> (GitHub, maxbaker729). If loops.house shows an <b>empty "Step 1 of 2 · Your profile" form</b>, you're in the wrong account: don't fill it in, log out and use GitHub.</p>
-<p>1. <a href="https://www.loops.house/login" target="_blank" rel="noopener"><button>Sign in to loops.house</button></a> → click the <b>GitHub</b> button (cat logo).</p>
-<p>2. <a href="https://www.loops.house/agents-open-for-business" target="_blank" rel="noopener"><button>Open the hackathon</button></a> → open your entry (the button that shows your project).</p>
-<p>3. In the wallet / PayTo field, paste your payout address: <code>${short(PAYOUT)}</code> <button class="ghost" data-copy="${PAYOUT}">Copy address</button> → <b>Save</b>.</p>
+<p>You're signed in to loops.house with your iCloud email: that IS your entry. Don't use the "Enroll now" form again.</p>
+<p>1. <a href="https://www.loops.house/agents-open-for-business/playground" target="_blank" rel="noopener"><button>Open the hackathon playground</button></a></p>
+<p>2. In the top bar, click <b>"CELO · Add wallet"</b>. A box opens: <b>"Required for this event"</b>.</p>
+<p>3. In <b>"Add your agent wallet"</b>, paste <code>${short(PAYOUT)}</code> <button class="ghost" data-copy="${PAYOUT}">Copy address</button>, check it, then click <b>Save</b>. It can't be changed later.</p>
 <label><input type="checkbox" id="payto-done"> I've done this</label></li>
 <li id="s-mainnet"><h2><span class="t">Claude switches the Desk to real money</span><span class="state">…</span></h2>
 <p>Tell Claude "switch to mainnet" once steps 1–4 are green.</p><div class="detail"></div></li>
