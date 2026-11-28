@@ -13,6 +13,7 @@ Fill in as each step is done. Every field below is something the track asks for.
 | ERC-8004 registration tx (with attribution tag) | _(hash)_ |
 | x402 settlement through Celo's facilitator | _(hash)_ |
 | PayTo address registered on loops.house | _(address)_ |
+| Second agent of the same person (shared limit) | **236** → https://agent-api.self.xyz/api/agent/info/42220/236 |
 | Identity check, file and line | [`src/gate/identity.ts#L37`](https://github.com/maxbaker729/halifax-agent-desk/blob/main/src/gate/identity.ts#L37) |
 | Per-person limit shared across agents | [`src/gate/limit.ts`](https://github.com/maxbaker729/halifax-agent-desk/blob/main/src/gate/limit.ts) (keyed by the Self nullifier) |
 | Demo video | _(link)_ |

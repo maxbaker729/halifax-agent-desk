@@ -36,6 +36,12 @@ region). `X402_NETWORK=testnet`, `SELF_NETWORK=mainnet`.
 - `demo:bot` → **403**, no price shown
 - `/api/recent`: served (agent 235, Hammonds Plains, tx linked) and refused entries
 
-## Shared limit
+## Shared limit (2026-11-28 01:56 UTC, host DAILY_LIMIT=2)
 
-_(owed: needs a second Self agent of Max's, `npm run register:self -- --network mainnet --name second`)_
+Second agent: Self agentId **236** (mainnet, same passport), verified.
+
+- agent 235, an address with no account → **404**, not charged, not counted
+- agent 236, call 1 → **200** (tx 0x13d67bf18b…), call 2 → **200** (tx 0x3c03e44ad5…), call 3 → **429**
+- agent 235 then → **429** `{"error":"Daily limit reached for this person","limit":2}`:
+  the limit follows the person (Self nullifier), not the agent
+- Host put back to DAILY_LIMIT=100 afterwards
