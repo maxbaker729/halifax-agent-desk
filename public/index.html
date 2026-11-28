@@ -4,88 +4,204 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Halifax Agent Desk</title>
-<meta name="description" content="Halifax property-assessment answers for AI agents with a verified human behind them. US$0.01 an answer over x402 on Celo.">
+<meta name="description" content="What will this Halifax house really cost in tax? Property answers for AI agents with a verified human behind them, 1 cent each over x402 on Celo.">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fbfaf7; --surface: #ffffff; --text: #1b1f24; --muted: #5d6670; --line: #e3e1da;
-    --accent: #1f4e79; --ok: #1d7a46; --no: #b3261e; --wait: #8a6100; --code-bg: #f1efe9;
+    --bg: #ffffff; --soft: #f7f5f0; --text: #5b5b5b; --ink: #002349; --gold: #c29b40;
+    --line: #e6e2d8; --ok: #2e7d4f; --no: #a8322a; --code: #f3f1ec;
+    --serif: "Playfair Display", Georgia, serif; --sans: Montserrat, Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #121417; --surface: #1a1d21; --text: #e8e6e1; --muted: #9aa3ad; --line: #2c3036;
-      --accent: #8cb8e6; --ok: #5cc08a; --no: #f08a80; --wait: #e0b04a; --code-bg: #20242a;
+      --bg: #0f1722; --soft: #16202d; --text: #c3c8cf; --ink: #e9eef5; --gold: #d4b062;
+      --line: #263243; --ok: #6cc596; --no: #f08a80; --code: #1b2634;
     }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
-  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
-  h2 { font-size: 18px; margin: 40px 0 12px; }
-  p { margin: 0 0 12px; }
-  .lede { font-size: 18px; color: var(--muted); }
-  .stat { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 24px 0 0; }
-  .stat div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-  .stat b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
-  .stat span { color: var(--muted); font-size: 14px; }
-  ol { padding-left: 20px; margin: 0 0 12px; }
-  li { margin: 0 0 8px; }
-  code, pre { font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
-  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
-  pre { background: var(--code-bg); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 0 0 12px; white-space: pre; }
-  pre code { background: none; padding: 0; }
-  a { color: var(--accent); }
-  ul.log { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-  ul.log li { display: grid; grid-template-columns: max-content 1fr auto; gap: 12px; align-items: baseline; padding: 10px 14px; border-top: 1px solid var(--line); margin: 0; font-size: 15px; }
-  ul.log li:first-child { border-top: 0; }
-  ul.log .when { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 14px; white-space: nowrap; }
-  ul.log .tx { font-size: 13px; }
-  .served { color: var(--ok); } .refused { color: var(--no); } .limited, .not_found { color: var(--wait); } .unavailable, .payment_failed { color: var(--muted); }
-  .empty { color: var(--muted); padding: 14px; }
-  .muted { color: var(--muted); font-size: 14px; }
-  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-  @media (max-width: 480px) {
-    h1 { font-size: 26px; }
-    ul.log li { grid-template-columns: 1fr auto; }
-    ul.log .when { grid-column: 1 / -1; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.7 var(--sans); }
+  a { color: var(--ink); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img { width: 30px; height: 30px; }
+  .brand span { font: 400 22px/1 var(--serif); color: var(--ink); }
+  nav { display: flex; gap: 22px; flex-wrap: wrap; }
+  nav a { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+  .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 3.3px; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
+  h1, h2 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
+  h1 { font-size: 42px; line-height: 1.15; margin: 0 0 16px; }
+  h2 { font-size: 30px; line-height: 1.2; margin: 0 0 10px; }
+  .hero { text-align: center; padding-top: 64px; padding-bottom: 40px; }
+  .hero p.lede { max-width: 620px; margin: 0 auto; font-size: 16px; }
+  .btn { display: inline-block; font: 500 12px/1 var(--sans); letter-spacing: 1.9px; text-transform: uppercase; padding: 14px 22px; border: 1px solid var(--ink); color: var(--ink); background: transparent; text-decoration: none; cursor: pointer; }
+  .btn.solid { background: var(--ink); color: var(--bg); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .actions { margin-top: 26px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  section.soft { background: var(--soft); }
+  .center { text-align: center; }
+  .receipt { max-width: 620px; margin: 28px auto 0; background: var(--bg); border: 1px solid var(--line); padding: 26px 28px; text-align: left; }
+  .receipt .addr { font: 400 22px/1.3 var(--serif); color: var(--ink); margin: 0 0 4px; }
+  .receipt .sub { font-size: 12px; margin: 0 0 18px; }
+  .row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .row b { color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .row.jump b { color: var(--no); }
+  .row .gap { color: var(--gold); font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px; }
+  .stat { text-align: center; padding: 10px; }
+  .stat .n { font: 400 40px/1.1 var(--serif); color: var(--ink); }
+  .stat p { margin: 8px 0 0; font-size: 13px; }
+  .method { font-size: 12px; max-width: 760px; margin: 26px auto 0; text-align: center; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px; }
+  .step { border: 1px solid var(--line); padding: 22px; background: var(--bg); }
+  .step .k { font: 400 28px/1 var(--serif); color: var(--gold); }
+  .step h3 { font: 600 14px/1.4 var(--sans); color: var(--ink); margin: 10px 0 6px; }
+  .step p { margin: 0; font-size: 13px; }
+  .try { max-width: 620px; margin: 26px auto 0; text-align: left; }
+  pre { background: var(--code); padding: 14px 16px; overflow-x: auto; font: 12.5px/1.6 ui-monospace, Menlo, monospace; color: var(--ink); white-space: pre-wrap; margin: 12px 0 0; }
+  .verdict { font: 400 24px/1.2 var(--serif); margin: 18px 0 4px; }
+  .verdict.no { color: var(--no); }
+  ul.log { list-style: none; margin: 26px auto 0; padding: 0; max-width: 720px; border-top: 1px solid var(--line); }
+  ul.log li { display: grid; grid-template-columns: max-content 1fr auto; gap: 16px; align-items: baseline; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+  ul.log .when { font-size: 12px; white-space: nowrap; }
+  ul.log .tx { font-size: 12px; }
+  .served { color: var(--ok); font-weight: 600; } .refused { color: var(--no); font-weight: 600; }
+  .limited, .not_found, .unavailable, .payment_failed { color: var(--gold); font-weight: 600; }
+  .empty { padding: 14px 4px; }
+  .dev { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; }
+  .dev ul { margin: 0; padding-left: 18px; }
+  footer { border-top: 1px solid var(--line); padding: 30px 0 46px; font-size: 12px; }
+  footer p { margin: 0 0 8px; }
+  @media (max-width: 720px) {
+    h1 { font-size: 32px; } h2 { font-size: 25px; } nav { display: none; }
+    .stats, .steps, .dev { grid-template-columns: 1fr; }
+    .row { flex-direction: column; gap: 2px; }
+    ul.log li { grid-template-columns: 1fr auto; } ul.log .when { grid-column: 1 / -1; }
   }
 </style>
 </head>
 <body>
-<main>
-  <h1>Halifax Agent Desk</h1>
-  <p class="lede">Property-assessment answers for houses in the Halifax Regional Municipality, for AI agents with a verified person behind them. US$0.01 an answer, paid over x402 on Celo. Anonymous bots are refused before they see a price.</p>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.svg" alt=""><span>Halifax Agent Desk</span></a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#try">Try it</a>
+      <a href="#live">Live</a>
+      <a href="#developers">Developers</a>
+    </nav>
+  </div>
+</header>
 
-  <div class="stat">
-    <div><b>130,411</b><span>of 172,718 HRM accounts are taxed on a capped value below market (2026)</span></div>
-    <div><b>After a sale</b><span>PVSC removes the cap the following year, so a buyer's tax can jump</span></div>
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow">Halifax Regional Municipality · For AI agents</p>
+    <h1>What will this house really cost in tax?</h1>
+    <p class="lede">In Halifax most homes are taxed on a capped value, and the cap comes off the year after a sale. The Desk answers AI agents that ask on a buyer's behalf: US$0.01 an answer, only for agents with a verified person behind them.</p>
+    <div class="actions">
+      <a class="btn solid" href="#try">Try it live</a>
+      <a class="btn" href="#developers">Call it from your agent</a>
+    </div>
+
+    <div class="receipt">
+      <p class="eyebrow" style="margin-bottom:8px">A real answer</p>
+      <p class="addr">15 Hummingbird Lane, Hammonds Plains</p>
+      <p class="sub">PVSC 2026 roll · account 08606366</p>
+      <div class="row"><span>Market (assessed) value</span><b>$694,300</b></div>
+      <div class="row"><span>Taxed on (capped value)</span><b>$267,200 <span class="gap">· gap $427,100</span></b></div>
+      <div class="row"><span>Municipal tax now</span><b>about $2,578 – $2,979 a year</b></div>
+      <div class="row jump"><span>The year after a non-family sale</span><b>about $6,700 – $7,741 a year</b></div>
+    </div>
   </div>
 
-  <h2>What an agent gets</h2>
-  <p>For one civic address: the assessed (market) value, the taxable (capped) value, the gap between them, the value history since 2022, and an approximate municipal tax now and after a non-family sale. Unknown values come back empty with a reason, never guessed.</p>
+  <section class="soft" id="found">
+    <div class="wrap center">
+      <p class="eyebrow">What the Desk found</p>
+      <h2>Most Halifax homes are taxed well below market</h2>
+      <div class="stats">
+        <div class="stat"><div class="n">88%</div><p>of Halifax homes are capped: 118,735 of 135,024 residential accounts</p></div>
+        <div class="stat"><div class="n">58%</div><p>the typical capped home is taxed on 58% of its market value</p></div>
+        <div class="stat"><div class="n">~$2,500</div><p>a year: the typical tax jump after a sale in Halifax, Dartmouth and Bedford</p></div>
+      </div>
+      <p class="method">Computed from PVSC's 2026 roll (residential = listed in PVSC's dwelling file; capped = taxable below assessed). The jump is the median gap × HRM's 2025/26 residential rate of 1.115 per $100, for capped homes in Halifax, Dartmouth and Bedford; area rates and flat charges extra. Reproduce: <code>npm run findings</code>.</p>
+    </div>
+  </section>
 
-  <h2>How to call it</h2>
-  <ol>
-    <li><b>Identity first.</b> Sign the request with a <a href="https://docs.self.xyz/docs/agent-id/quickstart">Self Agent ID</a>: proof that one real person is behind the agent, without saying who. Unsigned or unverified agents get <code>403</code>.</li>
-    <li><b>Then pay.</b> A verified agent gets <code>402</code> with the price, US$0.01 in USD₮ or USDC on Celo, pays with x402, and gets the answer.</li>
-    <li><b>Fair use.</b> One person's agents share one daily allowance. A miss (no account at that address) is never charged.</li>
-  </ol>
-  <p>Try it as an anonymous bot:</p>
-  <pre><code id="curl">curl -i "https://&lt;this address&gt;/v1/house?address=12%20Example%20Ave%2C%20Dartmouth"
+  <section id="how">
+    <div class="wrap center">
+      <p class="eyebrow">How it works</p>
+      <h2>Identity first, then a one-cent payment</h2>
+      <div class="steps" style="text-align:left">
+        <div class="step"><div class="k">1</div><h3>A real person behind the agent</h3><p>The agent signs its request with a <a href="https://docs.self.xyz/docs/agent-id/quickstart">Self Agent ID</a>: proof, from a passport scanned on a phone, that one unique human stands behind it, without saying who. Unsigned or unverified agents get <code>403</code> and never see a price.</p></div>
+        <div class="step"><div class="k">2</div><h3>One allowance per person</h3><p>All of a person's agents share one daily allowance, keyed to that person, so running more agents doesn't buy more answers. Over the limit: <code>429</code>.</p></div>
+        <div class="step"><div class="k">3</div><h3>US$0.01, paid over x402</h3><p>A verified agent is quoted one cent in USD₮ or USDC on Celo, pays through Celo's x402 facilitator and gets the answer. A miss (no account at that address) is never charged.</p></div>
+      </div>
+    </div>
+  </section>
 
-HTTP/1.1 403 Forbidden
-{"error":"Verified agents only. Register with Self Agent ID: https://docs.self.xyz/docs/agent-id/quickstart"}</code></pre>
-  <p class="muted">Agents: read <a href="/llms.txt">/llms.txt</a> and <a href="/openapi.json">/openapi.json</a>. Developers: the <a href="https://github.com/maxbaker729/halifax-agent-desk/tree/main/agents">four-step starter kit</a>.</p>
+  <section class="soft" id="try">
+    <div class="wrap center">
+      <p class="eyebrow">Try it live</p>
+      <h2>Knock on the door as an anonymous bot</h2>
+      <p>This button asks the live Desk about 15 Hummingbird Lane with no identity, the way a scraper would.</p>
+      <div class="try">
+        <div class="center"><button class="btn solid" id="try-bot">Ask without an identity</button></div>
+        <div id="try-out"></div>
+        <pre id="curl">curl -i "https://&lt;this address&gt;/v1/house?address=15%20Hummingbird%20Lane%2C%20Hammonds%20Plains"</pre>
+      </div>
+    </div>
+  </section>
 
-  <h2>Recent decisions <span class="muted" id="net"></span></h2>
-  <ul class="log" id="log"><li class="empty">Loading…</li></ul>
-  <p class="muted">Community and time only: the addresses agents ask about are never shown.</p>
-  <p class="muted" id="ids"></p>
+  <section id="live">
+    <div class="wrap center">
+      <p class="eyebrow">Live <span id="net"></span></p>
+      <h2>Every agent that knocks</h2>
+      <p>Served, refused or limited, as it happens. The community only: the addresses agents ask about are never shown.</p>
+      <ul class="log" id="log"><li class="empty">Loading…</li></ul>
+      <p id="ids" style="margin-top:16px;font-size:13px"></p>
+    </div>
+  </section>
 
-  <footer>
-    <p>Contains information licensed under the Open Data &amp; Information Government Licence – PVSC &amp; Participating Municipalities (<a href="https://www.pvsc.ca/en/home/datazone/datazone-license.aspx">licence</a>). Tax rates: Nova Scotia open data (<a href="https://data.novascotia.ca/d/ure8-3w7m">ure8-3w7m</a>), Nova Scotia Open Government Licence.</p>
-    <p>Estimates from public data, not a tax bill. Not affiliated with PVSC. <a href="https://github.com/maxbaker729/halifax-agent-desk">Source code</a>.</p>
-  </footer>
+  <section class="soft" id="developers">
+    <div class="wrap">
+      <p class="eyebrow center">For developers</p>
+      <h2 class="center">Call the Desk from your own agent</h2>
+      <div class="dev">
+        <div>
+          <p><b style="color:var(--ink)">The endpoint</b></p>
+          <pre>GET /v1/house?address=&lt;civic number, street, community&gt;
+→ 403  no Self Agent ID
+→ 402  verified: pay US$0.01 (USD₮ or USDC, Celo)
+→ 200  the answer (paid)
+→ 404  no account there (never charged)
+→ 429  this person's daily allowance is used up</pre>
+          <p style="margin-top:12px">Free check first: <code>GET /v1/match?address=…</code> (signed, unpaid).</p>
+        </div>
+        <div>
+          <p><b style="color:var(--ink)">Everything you need</b></p>
+          <ul>
+            <li><a href="https://github.com/maxbaker729/halifax-agent-desk/tree/main/agents">The four-step starter kit</a></li>
+            <li><a href="/llms.txt">llms.txt</a> for agents, <a href="/openapi.json">openapi.json</a></li>
+            <li><a href="/agent-registration.json">ERC-8004 registration</a></li>
+            <li><a href="https://github.com/maxbaker729/halifax-agent-desk">Source code</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p>Contains information licensed under the Open Data &amp; Information Government Licence – PVSC &amp; Participating Municipalities (<a href="https://www.pvsc.ca/en/home/datazone/datazone-license.aspx">licence</a>). Tax rates: Nova Scotia open data (<a href="https://data.novascotia.ca/d/ure8-3w7m">ure8-3w7m</a>), Nova Scotia Open Government Licence.</p>
+    <p>Estimates from public data, not a tax bill. Not affiliated with PVSC. Built for Celo's Agents Open for Business hackathon, Self Agent ID track.</p>
+  </div>
+</footer>
 <script src="/app.js"></script>
 </body>
 </html>

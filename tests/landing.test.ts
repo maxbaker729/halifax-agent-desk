@@ -35,6 +35,18 @@ describe("landing page", () => {
     expect(html).toContain("prefers-color-scheme: dark");
   });
 
+  it("leads_with_the_question_the_example_and_the_findings", async () => {
+    const app = createApp({ config: loadConfig(env), db, verifier: noVerify, facilitator: noFacilitator });
+    const html = await (await app.request("http://desk.test/")).text();
+    expect(html).toContain("What will this house really cost in tax?");
+    expect(html).toContain("15 Hummingbird Lane");
+    expect(html).toContain("118,735");
+    expect(html).toContain("135,024");
+    expect(html).toContain("Playfair Display");
+    expect(html).toContain('id="try-bot"');
+    expect((await app.request("http://desk.test/logo.svg")).status).toBe(200);
+  });
+
   it("serves_its_script", async () => {
     const app = createApp({ config: loadConfig(env), db, verifier: noVerify, facilitator: noFacilitator });
     const js = await (await app.request("http://desk.test/app.js")).text();

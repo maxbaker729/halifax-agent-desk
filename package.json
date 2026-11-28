@@ -24,7 +24,8 @@
     "save:x402-key": "tsx scripts/save-x402-key.ts",
     "save:payer-key": "tsx scripts/save-payer-key.ts",
     "guide": "tsx tools/guide.ts",
-    "demo:all": "tsx agents/demo-all.ts"
+    "demo:all": "tsx agents/demo-all.ts",
+    "findings": "tsx scripts/findings.ts"
   },
   "dependencies": {
     "@celo/attribution-tags": "0.7.0",

@@ -9,6 +9,30 @@ const CHAIN = { mainnet: 42220, testnet: 11142220 };
 const curl = document.getElementById("curl");
 curl.textContent = curl.textContent.replace("https://<this address>", location.origin);
 
+// "Try it live": ask the Desk with no identity, exactly as a scraper would.
+const tryBtn = document.getElementById("try-bot");
+const tryOut = document.getElementById("try-out");
+if (tryBtn) tryBtn.addEventListener("click", async () => {
+  tryBtn.disabled = true;
+  tryOut.innerHTML = "<p>Asking…</p>";
+  try {
+    const r = await fetch("/v1/house?address=" + encodeURIComponent("15 Hummingbird Lane, Hammonds Plains"));
+    const body = await r.json().catch(() => ({}));
+    const verdict = document.createElement("p");
+    verdict.className = "verdict" + (r.status === 403 ? " no" : "");
+    verdict.textContent = r.status === 403 ? "403 · Refused" : String(r.status);
+    const why = document.createElement("p");
+    why.textContent = r.headers.get("payment-required") ? "A price was shown." : "No price shown: without a verified person behind it, a bot never learns what an answer costs.";
+    const pre = document.createElement("pre");
+    pre.textContent = JSON.stringify(body, null, 2);
+    tryOut.replaceChildren(verdict, why, pre);
+    setTimeout(refresh, 800);
+  } catch (e) {
+    tryOut.textContent = "Couldn't reach the Desk.";
+  }
+  tryBtn.disabled = false;
+});
+
 function el(tag, cls, text) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
