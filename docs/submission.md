@@ -4,7 +4,7 @@ Fill in as each step is done. Every field below is something the track asks for.
 
 | Field | Value |
 |---|---|
-| Agent wallet (one for the event: = ERC-8004 owner = PayTo) | _("Hackathon payout" address)_ |
+| Agent wallet (one for the event: = ERC-8004 owner = PayTo) | `0x8f2817786c681A3a7FCf7d8bA68Ba7b502E48F98` ("Hackathon payout") |
 | Attribution tag (issued at enrollment) | `celo_c50b371fcb62` |
 | Repository | https://github.com/maxbaker729/halifax-agent-desk |
 | Live service | _(PUBLIC_URL, after deploy)_ |
