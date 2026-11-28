@@ -15,6 +15,7 @@ import { builtPage, tryBot, tryVerified } from "./built-page.js";
 import { outreachPage } from "./outreach-page.js";
 import { demoPage, recent, sceneBot, scenePaid } from "./demo-page.js";
 import { finishPage, reveal, saveXLink } from "./finish-page.js";
+import { learnPage } from "./learn-page.js";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
 const PAYOUT = (process.env.SELLER_PAY_TO ?? "") as `0x${string}`;
@@ -120,6 +121,10 @@ const html = page(bundle.outputFiles[0].text);
 
 createServer(async (req, res) => {
   try {
+    if (req.url === "/learn") {
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+      return res.end(learnPage());
+    }
     if (req.url === "/finish") {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       return res.end(finishPage());
