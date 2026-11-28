@@ -13,6 +13,17 @@ test-only owner key through the same `registerAgent()` the MetaMask page uses.
 - Transaction: https://celo-sepolia.blockscout.com/tx/0x726f53d3ce86a74bbfa524edc6c2c120985bd9f8884151ae4d2c1bdce9810264 (status success)
 - Attribution tag read back with `verifyTx`: `celo_c50b371fcb62`
 
+## Deployed (2026-11-28 01:40 UTC)
+
+https://halifax-agent-desk.fly.dev on Fly.io (Toronto, `yyz`; Montreal is no longer a Fly
+region). `X402_NETWORK=testnet`, `SELF_NETWORK=mainnet`.
+
+- `/health` → 172,718 properties, tax year 2026
+- Unsigned `GET /v1/house` → **403**, no price header; logged as refused
+- **Self agentId 235** (mainnet, Max's real passport) signing `GET /v1/match` → **200**
+  `{"matched":true,"count":1,"match_type":"exact"}`: the real Self registry check passes
+- Agent 235 on `GET /v1/house` → **402** with the price header
+
 ## Paid answer, refusal, shared limit
 
-_(owed: needs the x402 key, the mock-passport Self registrations, and the deploy)_
+_(owed: the paid call needs the x402 key in the Fly secrets; the shared-limit demo needs a second Self agent)_

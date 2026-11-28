@@ -1,11 +1,15 @@
-# Fly.io: one always-on machine in Montreal (closest region to Halifax).
+# Fly.io: one always-on machine in Toronto (closest Fly region to Halifax).
 app = "halifax-agent-desk"
-primary_region = "yul"
+primary_region = "yyz"
 
 [build]
 
 [env]
   X402_NETWORK = "testnet"
+  # Identity is checked on the real Self registry (the verified buyer, agentId 235, is
+  # registered there); payments stay on the test network until the mainnet switch.
+  SELF_NETWORK = "mainnet"
+  BUYER_AGENT_ID = "235"
   DAILY_LIMIT = "100"
   PUBLIC_URL = "https://halifax-agent-desk.fly.dev"
   ATTRIBUTION_CODES = "celo_c50b371fcb62"

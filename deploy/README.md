@@ -1,6 +1,6 @@
 # Deploying the Desk (Fly.io)
 
-One always-on machine in Montreal (`yul`), 512 MB, plus a 1 GB volume for the decision
+One always-on machine in Toronto (`yyz`), 512 MB, plus a 1 GB volume for the decision
 log. About US$3.84 a month (docs.fly.io/about/pricing, checked 2026-11-27), normally
 inside Fly's $5/month free usage once a card is on file. Public address:
 **https://halifax-agent-desk.fly.dev** (this goes on-chain in the ERC-8004 registration,
@@ -13,7 +13,7 @@ logged in (`fly auth login`).
 
 ```bash
 fly apps create halifax-agent-desk
-fly volumes create desk_data --region yul --size 1 --app halifax-agent-desk --yes
+fly volumes create desk_data --region yyz --size 1 --app halifax-agent-desk --yes
 grep -E '^(X402_API_KEY|SELLER_PAY_TO)=' .env | fly secrets import --app halifax-agent-desk
 fly deploy
 ```
