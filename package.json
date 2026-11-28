@@ -21,7 +21,8 @@
     "typecheck": "tsc --noEmit -p .",
     "make:testnet-payer": "tsx agents/testnet-payer.ts",
     "register:8004-testnet": "tsx scripts/register-8004-testnet.ts",
-    "save:x402-key": "tsx scripts/save-x402-key.ts"
+    "save:x402-key": "tsx scripts/save-x402-key.ts",
+    "save:payer-key": "tsx scripts/save-payer-key.ts"
   },
   "dependencies": {
     "@celo/attribution-tags": "0.7.0",

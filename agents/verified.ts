@@ -2,7 +2,7 @@
 //   npm run demo:verified -- "15 Hummingbird Lane, Hammonds Plains"
 //   npm run demo:verified -- --network mainnet "<address>"
 import { decodePaymentResponseHeader } from "@x402/core/http";
-import { deskUrl, explorerTx, friendlyErrors, houseUrl, parseAgentArgs, payingFetch, readAgentsEnv, requireAgentValue } from "./lib.js";
+import { deskUrl, payerKeyName, explorerTx, friendlyErrors, houseUrl, parseAgentArgs, payingFetch, readAgentsEnv, requireAgentValue } from "./lib.js";
 import { printAnswer } from "./print.js";
 
 friendlyErrors();
@@ -14,7 +14,7 @@ if (!args.address) {
 }
 if (args.warning) console.log(`WARNING: ${args.warning}`);
 const env = readAgentsEnv();
-const pay = payingFetch(requireAgentValue(env, "AGENT_VERIFIED_KEY"), requireAgentValue(env, "DEMO_PAYER_KEY"), args.network);
+const pay = payingFetch(requireAgentValue(env, "AGENT_VERIFIED_KEY"), requireAgentValue(env, payerKeyName(args.network)), args.network);
 
 const r = await pay(houseUrl(deskUrl(args, env), args.address));
 console.log(`Verified agent (Self agentId ${env.AGENT_VERIFIED_ID ?? "?"}) -> HTTP ${r.status}`);

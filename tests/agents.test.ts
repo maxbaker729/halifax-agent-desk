@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { explorerTx, parseAgentArgs, readAgentsEnv, requireAgentValue, writeAgentValue } from "../agents/lib.js";
+import { explorerTx, parseAgentArgs, payerKeyName, readAgentsEnv, requireAgentValue, writeAgentValue } from "../agents/lib.js";
 
 describe("demo agent helpers", () => {
   it("missing_key_explains_which_command_to_run", () => {
@@ -44,6 +44,12 @@ describe("demo agent helpers", () => {
     expect(text.match(/AGENT_VERIFIED_KEY=/g)).toHaveLength(1);
     expect(readAgentsEnv(p)).toMatchObject({ DESK_URL: "http://localhost:8787", AGENT_VERIFIED_KEY: "0xsecret2", AGENT_VERIFIED_ID: "17" });
     expect(statSync(p).mode & 0o777).toBe(0o600);
+  });
+
+  it("mainnet_payer_is_a_separate_key", () => {
+    expect(payerKeyName("testnet")).toBe("DEMO_PAYER_KEY");
+    expect(payerKeyName("mainnet")).toBe("DEMO_PAYER_KEY_MAINNET");
+    expect(() => requireAgentValue({ DEMO_PAYER_KEY: "0xtest" }, "DEMO_PAYER_KEY_MAINNET")).toThrow(/npm run -s save:payer-key/);
   });
 
   it("explorer_links_per_network", () => {

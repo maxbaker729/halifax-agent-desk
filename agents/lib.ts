@@ -40,7 +40,13 @@ export function parseAgentArgs(argv: string[]): AgentArgs {
 const HOW_TO: Record<string, string> = {
   AGENT_VERIFIED_KEY: "npm run register:self -- --name verified",
   AGENT_SECOND_KEY: "npm run register:self -- --name second",
+  DEMO_PAYER_KEY_MAINNET: "copy the \"Demo agent\" private key from MetaMask, then npm run -s save:payer-key",
 };
+
+/** Test money and real money never share a paying wallet. */
+export function payerKeyName(network: Network): "DEMO_PAYER_KEY" | "DEMO_PAYER_KEY_MAINNET" {
+  return network === "mainnet" ? "DEMO_PAYER_KEY_MAINNET" : "DEMO_PAYER_KEY";
+}
 
 export function requireAgentValue(env: Record<string, string | undefined>, name: string): string {
   const v = env[name]?.trim();
