@@ -16,7 +16,7 @@ Fill in as each step is done. Every field below is something the track asks for.
 | Second agent of the same person (shared limit) | **236** → https://agent-api.self.xyz/api/agent/info/42220/236 |
 | Identity check, file and line | [`src/gate/identity.ts#L37`](https://github.com/maxbaker729/halifax-agent-desk/blob/main/src/gate/identity.ts#L37) |
 | Per-person limit shared across agents | [`src/gate/limit.ts`](https://github.com/maxbaker729/halifax-agent-desk/blob/main/src/gate/limit.ts) (keyed by the Self nullifier) |
-| Demo video | _(link)_ |
+| Demo video | https://youtu.be/8OHUIdEHgNg (1:25: bot 403, agent 235 pays + answer, agent 236 → 429) |
 | X post (tags @selfxyz and @Celo) | _(link)_ |
 | Real user | _(who, how reached, their agentId or wallet, the tx)_ |
 

@@ -22,6 +22,7 @@ Identity decides what the Desk does:
 4. A miss (no account at that address) is never charged.
 
 - Live: https://halifax-agent-desk.fly.dev
+- Demo video: https://youtu.be/8OHUIdEHgNg
 - Code: https://github.com/maxbaker729/halifax-agent-desk
 - Identity check: https://github.com/maxbaker729/halifax-agent-desk/blob/main/src/gate/identity.ts#L37
 - Self Agent ID (verified buyer, mainnet): 235, plus 236 (same person, shared limit)
