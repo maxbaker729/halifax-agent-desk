@@ -17,7 +17,6 @@ if (args.warning) console.log(`\nWARNING: ${args.warning}\n`);
 const NAME = args.name.toUpperCase();
 
 const session = await requestRegistration({ mode: "wallet-free", network: args.network });
-writeAgentValue(AGENTS_ENV, `AGENT_${NAME}_KEY`, await session.exportKey()); // saved before waiting, never printed
 writeAgentValue(AGENTS_ENV, `AGENT_${NAME}_ADDRESS`, session.agentAddress);
 
 console.log(`Agent "${args.name}" (${session.agentAddress}) on ${args.network}.`);
@@ -29,6 +28,8 @@ console.log(`\nOpen this on the laptop and scan the QR code with the Self app:\n
 console.log("Waiting for the scan (up to 10 minutes)...");
 
 const result = await session.waitForCompletion({ timeoutMs: 10 * 60_000 });
+// Self releases a wallet-free agent's key only once the registration is complete.
+writeAgentValue(AGENTS_ENV, `AGENT_${NAME}_KEY`, await session.exportKey()); // never printed
 writeAgentValue(AGENTS_ENV, `AGENT_${NAME}_ID`, String(result.agentId));
 console.log(`\nRegistered. agentId ${result.agentId}`);
 console.log(`Check: https://agent-api.self.xyz/api/agent/info/${CHAIN[args.network]}/${result.agentId}`);
