@@ -17,6 +17,7 @@ const PAYOUT = (process.env.SELLER_PAY_TO ?? "") as `0x${string}`;
 const CODES = (process.env.ATTRIBUTION_CODES ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 const DESK = "https://halifax-agent-desk.fly.dev";
 const USDT = "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e" as const;
+const USDC = "0xcebA9300f2b948710d2653dD7B07f33A8B32118C" as const;
 const FAUCET_CELO = "https://app.faucetdrops.io/faucet/celo-agentic-hackathons-celo-3585";
 const FAUCET_USDT = "https://app.faucetdrops.io/faucet/celo-agentic-hackathons-usdt-c654";
 if (!/^0x[0-9a-fA-F]{40}$/.test(PAYOUT) || !CODES.length) {
@@ -30,10 +31,13 @@ const nftAbi = parseAbi(["function balanceOf(address) view returns (uint256)"]);
 async function status() {
   const env = readAgentsEnv();
   const payer = env.DEMO_PAYER_ADDRESS_MAINNET as `0x${string}` | undefined;
-  const [celoBal, usdtBal, payerUsdt, deskIds, health, recent] = await Promise.all([
+  const bal = (token: `0x${string}`, who?: `0x${string}`) => (who ? chain.readContract({ address: token, abi: erc20Abi, functionName: "balanceOf", args: [who] }) : Promise.resolve(0n));
+  const [celoBal, usdtBal, usdcBal, payerUsdt, payerUsdc, deskIds, health, recent] = await Promise.all([
     chain.getBalance({ address: PAYOUT }),
-    chain.readContract({ address: USDT, abi: erc20Abi, functionName: "balanceOf", args: [PAYOUT] }),
-    payer ? chain.readContract({ address: USDT, abi: erc20Abi, functionName: "balanceOf", args: [payer] }) : Promise.resolve(0n),
+    bal(USDT, PAYOUT),
+    bal(USDC, PAYOUT),
+    bal(USDT, payer),
+    bal(USDC, payer),
     chain.readContract({ address: IDENTITY_REGISTRY.mainnet, abi: nftAbi, functionName: "balanceOf", args: [PAYOUT] }),
     fetch(`${DESK}/health`).then((r) => r.json()).catch(() => ({})),
     fetch(`${DESK}/api/recent`).then((r) => r.json()).catch(() => ({ decisions: [] })),
@@ -42,9 +46,9 @@ async function status() {
   return {
     payout: PAYOUT,
     payoutCelo: Number(formatEther(celoBal)).toFixed(4),
-    payoutUsdt: formatUnits(usdtBal, 6),
+    payoutUsdt: formatUnits(usdtBal + usdcBal, 6),
     payer: payer ?? null,
-    payerUsdt: formatUnits(payerUsdt, 6),
+    payerUsdt: formatUnits(payerUsdt + payerUsdc, 6),
     deskIds: deskIds.toString(),
     deskId: env.DESK_AGENT_ID_MAINNET ?? null,
     deskNetwork: health.network ?? "unreachable",
@@ -77,14 +81,14 @@ code{background:var(--code);padding:1px 6px;border-radius:4px;font:13.5px ui-mon
 <p>Then open the CELO faucet, click <b>Connect Wallet</b> (choose Hackathon payout), enter the code and claim.</p>
 <a href="${FAUCET_CELO}" target="_blank" rel="noopener"><button>Open the CELO faucet</button></a> Code: <code>PM2M4C</code> <button class="ghost" data-copy="PM2M4C">Copy</button>
 <div class="detail"></div></li>
-<li id="s-usdt"><h2><span class="t">Get USD₮ (the demo's money)</span><span class="state">…</span></h2>
+<li id="s-usdt"><h2><span class="t">Get digital dollars (USDC or USD₮)</span><span class="state">…</span></h2>
 <p>Same thing on the USD₮ faucet, still as Hackathon payout. The third character is the letter O.</p>
 <a href="${FAUCET_USDT}" target="_blank" rel="noopener"><button>Open the USD₮ faucet</button></a> Code: <code>QXO4ND</code> <button class="ghost" data-copy="QXO4ND">Copy</button>
 <div class="detail"></div></li>
 <li id="s-payer"><h2><span class="t">Fund the demo agent's wallet</span><span class="state">…</span></h2>
-<p>The demo agent pays its 1¢ from its own small wallet (kept only on this Mac). Make it, then send it 0.05 USD₮ from Hackathon payout: MetaMask will ask you to approve.</p>
+<p>The demo agent pays its 1¢ from its own small wallet (kept only on this Mac). Make it, then send it 0.05 USDC from Hackathon payout: MetaMask will ask you to approve.</p>
 <button id="make-payer">Make the demo wallet</button><div class="out" id="make-payer-out"></div>
-<button id="send-usdt">Send it 0.05 USD₮</button><div class="out" id="send-usdt-out"></div>
+<button id="send-usdt">Send it 0.05 USDC</button><div class="out" id="send-usdt-out"></div>
 <div class="detail"></div></li>
 <li id="s-register"><h2><span class="t">Register the Desk on-chain (ERC-8004)</span><span class="state">…</span></h2>
 <p>One MetaMask approval from Hackathon payout (a tiny CELO gas fee). It writes <code>${DESK}/agent-registration.json</code> and the hackathon tag <code>${CODES.join(", ")}</code> on-chain.</p>
@@ -102,7 +106,7 @@ code{background:var(--code);padding:1px 6px;border-radius:4px;font:13.5px ui-mon
 <button class="ghost" data-copy='cd ~/Documents/halifax-agent-desk && npm run -s demo:verified -- --network mainnet --url ${DESK} "15 Hummingbird Lane, Hammonds Plains"'>Copy command</button>
 <div class="detail"></div></li>
 </ol></main>
-<script>window.GUIDE=${JSON.stringify({ payout: PAYOUT, usdt: USDT, uri: `${DESK}/agent-registration.json`, codes: CODES })}</script>
+<script>window.GUIDE=${JSON.stringify({ payout: PAYOUT, usdt: USDC, uri: `${DESK}/agent-registration.json`, codes: CODES })}</script>
 <script type="module">${js.replace(/<\/script/gi, "<\\/script")}</script></body></html>`;
 
 const bundle = await build({ entryPoints: [join(import.meta.dirname, "guide-browser.ts")], bundle: true, format: "esm", platform: "browser", write: false, minify: true });

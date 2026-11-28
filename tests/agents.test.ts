@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { explorerTx, parseAgentArgs, payerKeyName, readAgentsEnv, requireAgentValue, writeAgentValue } from "../agents/lib.js";
+import { explorerTx, parseAgentArgs, payerKeyName, preferUsdc, readAgentsEnv, requireAgentValue, writeAgentValue } from "../agents/lib.js";
 
 describe("demo agent helpers", () => {
   it("missing_key_explains_which_command_to_run", () => {
@@ -50,6 +50,13 @@ describe("demo agent helpers", () => {
     expect(payerKeyName("testnet")).toBe("DEMO_PAYER_KEY");
     expect(payerKeyName("mainnet")).toBe("DEMO_PAYER_KEY_MAINNET");
     expect(() => requireAgentValue({ DEMO_PAYER_KEY: "0xtest" }, "DEMO_PAYER_KEY_MAINNET")).toThrow(/npm run -s save:payer-key/);
+  });
+
+  it("prefers_usdc_when_both_are_offered", () => {
+    const usdt = { scheme: "exact", network: "eip155:42220", asset: "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e" };
+    const usdc = { scheme: "exact", network: "eip155:42220", asset: "0xcebA9300f2b948710d2653dD7B07f33A8B32118C" };
+    expect(preferUsdc(2, [usdt, usdc] as never).asset).toBe(usdc.asset);
+    expect(preferUsdc(2, [usdt] as never).asset).toBe(usdt.asset);
   });
 
   it("explorer_links_per_network", () => {

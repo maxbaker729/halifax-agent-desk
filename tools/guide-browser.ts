@@ -66,7 +66,7 @@ wire("send-usdt", "send-usdt-out", async () => {
     to: cfg.usdt,
     data: encodeFunctionData({ abi: erc20Abi, functionName: "transfer", args: [payer as `0x${string}`, 50_000n] }),
   });
-  return `Sent 0.05 USD₮: <a href="https://celoscan.io/tx/${hash}" target="_blank" rel="noopener">${hash.slice(0, 12)}…</a>`;
+  return `Sent 0.05 USDC: <a href="https://celoscan.io/tx/${hash}" target="_blank" rel="noopener">${hash.slice(0, 12)}…</a>`;
 });
 
 wire("register", "register-out", async () => {
@@ -110,8 +110,8 @@ async function refresh(): Promise<void> {
     return;
   }
   mark("s-celo", Number(s.payoutCelo) > 0, `Hackathon payout holds ${s.payoutCelo} CELO`);
-  mark("s-usdt", Number(s.payoutUsdt) > 0 || Number(s.payerUsdt) > 0, `Hackathon payout holds ${s.payoutUsdt} USD₮`);
-  mark("s-payer", Number(s.payerUsdt) >= 0.01, s.payer ? `Demo wallet ${String(s.payer).slice(0, 8)}… holds ${s.payerUsdt} USD₮` : "No demo wallet yet");
+  mark("s-usdt", Number(s.payoutUsdt) > 0 || Number(s.payerUsdt) > 0, `Hackathon payout holds ${s.payoutUsdt} in digital dollars`);
+  mark("s-payer", Number(s.payerUsdt) >= 0.01, s.payer ? `Demo wallet ${String(s.payer).slice(0, 8)}… holds ${s.payerUsdt} in digital dollars` : "No demo wallet yet");
   mark("s-register", Number(s.deskIds) > 0, Number(s.deskIds) > 0 ? `Registered${s.deskId ? `: agentId ${s.deskId}` : ""}` : "Not registered yet");
   mark("s-payto", localStorageGet("payto") === "1", "");
   mark("s-mainnet", s.deskNetwork === "mainnet", `The Desk is on ${s.deskNetwork}`);
