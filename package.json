@@ -20,7 +20,8 @@
     "register:8004": "tsx tools/serve-register-8004.ts",
     "typecheck": "tsc --noEmit -p .",
     "make:testnet-payer": "tsx agents/testnet-payer.ts",
-    "register:8004-testnet": "tsx scripts/register-8004-testnet.ts"
+    "register:8004-testnet": "tsx scripts/register-8004-testnet.ts",
+    "save:x402-key": "tsx scripts/save-x402-key.ts"
   },
   "dependencies": {
     "@celo/attribution-tags": "0.7.0",
