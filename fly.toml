@@ -5,9 +5,10 @@ primary_region = "yyz"
 [build]
 
 [env]
-  X402_NETWORK = "testnet"
-  # Identity is checked on the real Self registry (the verified buyer, agentId 235, is
-  # registered there); payments stay on the test network until the mainnet switch.
+  X402_NETWORK = "mainnet"
+  # A fresh decision list for real money (the test-network list stays in /data/decisions.jsonl).
+  LOG_PATH = "/data/decisions-mainnet.jsonl"
+  # Identity on the real Self registry (verified buyer agentId 235, second agent 236).
   SELF_NETWORK = "mainnet"
   BUYER_AGENT_ID = "235"
   DAILY_LIMIT = "100"
