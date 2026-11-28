@@ -1,5 +1,7 @@
 # Submission: Verified Agent Payments (Self Agent ID track)
 
+**SUBMITTED 2026-11-28** on loops.house, track Verified Agent Payments | Self Agent ID: https://www.loops.house/explore-projects/halifax-agent-desk-94e89 (editable until Mon 7 Dec 09:00 GMT).
+
 Fill in as each step is done. Every field below is something the track asks for.
 
 | Field | Value |
