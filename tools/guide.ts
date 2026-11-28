@@ -3,7 +3,7 @@
 // Open it in Chrome (MetaMask lives there). Nothing here holds Max's keys; the demo
 // paying wallet it can create is a fresh one, saved only in .env.agents.
 import { createServer } from "node:http";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { build } from "esbuild";
 import { createPublicClient, erc20Abi, formatEther, formatUnits, http, parseAbi } from "viem";
@@ -13,6 +13,7 @@ import { AGENTS_ENV, readAgentsEnv, writeAgentValue } from "../agents/lib.js";
 import { IDENTITY_REGISTRY } from "../src/registration.js";
 import { builtPage, tryBot, tryVerified } from "./built-page.js";
 import { outreachPage } from "./outreach-page.js";
+import { demoPage, recent, sceneBot, scenePaid } from "./demo-page.js";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
 const PAYOUT = (process.env.SELLER_PAY_TO ?? "") as `0x${string}`;
@@ -118,6 +119,21 @@ const html = page(bundle.outputFiles[0].text);
 
 createServer(async (req, res) => {
   try {
+    if (req.url === "/demo") {
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+      return res.end(demoPage());
+    }
+    if (req.url === "/logo.svg") {
+      res.writeHead(200, { "content-type": "image/svg+xml" });
+      return res.end(readFileSync(join(import.meta.dirname, "../public/logo.svg")));
+    }
+    if (req.url?.startsWith("/api/demo/")) {
+      const what = req.url.slice("/api/demo/".length);
+      const run = what === "recent" ? recent() : req.method !== "POST" ? Promise.resolve({ error: "POST only" })
+        : what === "bot" ? sceneBot() : what === "verified" ? scenePaid("VERIFIED", 1) : what === "second" ? scenePaid("SECOND", 3) : Promise.resolve({ error: "unknown" });
+      res.writeHead(200, { "content-type": "application/json" });
+      return res.end(JSON.stringify(await run));
+    }
     if (req.url === "/outreach") {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       return res.end(outreachPage());
