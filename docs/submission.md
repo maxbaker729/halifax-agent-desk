@@ -11,8 +11,8 @@ Fill in as each step is done. Every field below is something the track asks for.
 | Self Agent ID of the verified buyer agent (mainnet) | **235** → https://agent-api.self.xyz/api/agent/info/42220/235 (isVerified true, passport, proof fresh to 2027-11-28) |
 | ERC-8004 identity of the Desk (mainnet) | **10165** → https://8004scan.io/agents/celo/10165 (owner = the agent wallet) |
 | ERC-8004 registration tx (with attribution tag) | [0x4431e554…9388](https://celoscan.io/tx/0x4431e554fe4748303cf30ca4e9a56671e36d71e1fb2af1a2c0b3355410769388) (tag `celo_c50b371fcb62` verified) |
-| x402 settlement through Celo's facilitator | _(hash)_ |
-| PayTo address registered on loops.house | _(address)_ |
+| x402 settlement through Celo's facilitator (mainnet) | [0x4b94c611…4c96](https://celoscan.io/tx/0x4b94c6115c9bb5e4571f427481b2ced278a60790d822802b60743c21c1254c96): 0.01 USDC, demo agent 235's wallet → payout, 2026-11-28 03:12 UTC |
+| PayTo address registered on loops.house | `0x8f2817786c681A3a7FCf7d8bA68Ba7b502E48F98` _(Max: confirm it's entered on the entry)_ |
 | Second agent of the same person (shared limit) | **236** → https://agent-api.self.xyz/api/agent/info/42220/236 |
 | Identity check, file and line | [`src/gate/identity.ts#L37`](https://github.com/maxbaker729/halifax-agent-desk/blob/main/src/gate/identity.ts#L37) |
 | Per-person limit shared across agents | [`src/gate/limit.ts`](https://github.com/maxbaker729/halifax-agent-desk/blob/main/src/gate/limit.ts) (keyed by the Self nullifier) |
@@ -38,12 +38,12 @@ is on; 10 is Self's own mainnet maximum, so the cap refuses nobody. See
 
 ## Self-check against the rules (re-read loops.house before submitting)
 
-- [ ] Celo mainnet
-- [ ] Self agentId submitted and `isVerified: true`
-- [ ] At least one x402 payment hash through Celo's facilitator
-- [ ] File and line of the identity check
+- [x] Celo mainnet
+- [x] Self agentId `isVerified: true` (235; submit it)
+- [x] At least one x402 payment hash through Celo's facilitator
+- [x] File and line of the identity check
 - [ ] Demo shows the verified agent paying and the unverified one refused; two agents of one person share the limit
-- [ ] ERC-8004 identity, registered from the same agent wallet entered at submission
+- [x] ERC-8004 identity (10165), registered from the agent wallet
 - [ ] Attribution tag on every transaction our code sends; PayTo registered
 - [ ] Public repo; code written from 20 Nov
 - [ ] X post by Max with clip, repo link, @selfxyz, @Celo
