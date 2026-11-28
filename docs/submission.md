@@ -8,7 +8,7 @@ Fill in as each step is done. Every field below is something the track asks for.
 | Attribution tag (issued at enrollment) | `celo_c50b371fcb62` |
 | Repository | https://github.com/maxbaker729/halifax-agent-desk |
 | Live service | _(PUBLIC_URL, after deploy)_ |
-| Self Agent ID of the verified buyer agent (mainnet) | _(agentId)_ → https://agent-api.self.xyz/api/agent/info/42220/_id_ |
+| Self Agent ID of the verified buyer agent (mainnet) | **235** → https://agent-api.self.xyz/api/agent/info/42220/235 (isVerified true, passport, proof fresh to 2027-11-28) |
 | ERC-8004 identity of the Desk (mainnet) | _(agentId)_ → https://8004scan.io/agents/celo/_id_ |
 | ERC-8004 registration tx (with attribution tag) | _(hash)_ |
 | x402 settlement through Celo's facilitator | _(hash)_ |
