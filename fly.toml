@@ -11,6 +11,8 @@ primary_region = "yyz"
   # Identity on the real Self registry (verified buyer agentId 235, second agent 236).
   SELF_NETWORK = "mainnet"
   BUYER_AGENT_ID = "235"
+  # The Desk's ERC-8004 identity on Celo mainnet (registered 2026-11-28 from the payout wallet).
+  DESK_AGENT_ID = "10165"
   DAILY_LIMIT = "100"
   PUBLIC_URL = "https://halifax-agent-desk.fly.dev"
   ATTRIBUTION_CODES = "celo_c50b371fcb62"
