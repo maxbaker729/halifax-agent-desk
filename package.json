@@ -25,7 +25,8 @@
     "save:payer-key": "tsx scripts/save-payer-key.ts",
     "guide": "tsx tools/guide.ts",
     "demo:all": "tsx agents/demo-all.ts",
-    "findings": "tsx scripts/findings.ts"
+    "findings": "tsx scripts/findings.ts",
+    "record": "tsx agents/record.ts"
   },
   "dependencies": {
     "@celo/attribution-tags": "0.7.0",

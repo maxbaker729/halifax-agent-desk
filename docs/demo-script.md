@@ -1,7 +1,11 @@
 # Demo video script (under 2 minutes)
 
-Screen: a terminal on the left, the Desk's landing page on the right (its decision
-list refreshes every 10 seconds). Desk running on mainnet with `DAILY_LIMIT=2`.
+**To record:** run `npm run -s record` in `~/Documents/halifax-agent-desk`. It puts the Desk in
+recording mode (2 answers per person), opens the live list in Chrome, runs the scenes with
+a pause before each, and puts the Desk back to normal when you're done. About 2¢.
+
+Screen: a terminal on the left, the Desk's landing page on the right, scrolled to "Every
+agent that knocks" (it refreshes every 10 seconds).
 
 **0:00 – The problem (Max, one sentence).**
 "In Halifax, three out of four property accounts are taxed on a capped value below market, and the
