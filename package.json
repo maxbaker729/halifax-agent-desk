@@ -23,7 +23,8 @@
     "register:8004-testnet": "tsx scripts/register-8004-testnet.ts",
     "save:x402-key": "tsx scripts/save-x402-key.ts",
     "save:payer-key": "tsx scripts/save-payer-key.ts",
-    "guide": "tsx tools/guide.ts"
+    "guide": "tsx tools/guide.ts",
+    "demo:all": "tsx agents/demo-all.ts"
   },
   "dependencies": {
     "@celo/attribution-tags": "0.7.0",
