@@ -16,6 +16,7 @@ import { outreachPage } from "./outreach-page.js";
 import { demoPage, recent, sceneBot, scenePaid } from "./demo-page.js";
 import { finishPage, reveal, saveXLink } from "./finish-page.js";
 import { learnPage } from "./learn-page.js";
+import { codePage } from "./code-page.js";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
 const PAYOUT = (process.env.SELLER_PAY_TO ?? "") as `0x${string}`;
@@ -121,6 +122,10 @@ const html = page(bundle.outputFiles[0].text);
 
 createServer(async (req, res) => {
   try {
+    if (req.url === "/code") {
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+      return res.end(codePage());
+    }
     if (req.url === "/learn") {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       return res.end(learnPage());
@@ -149,8 +154,9 @@ createServer(async (req, res) => {
       const what = req.url.slice("/api/demo/".length);
       const run = what === "recent" ? recent() : req.method !== "POST" ? Promise.resolve({ error: "POST only" })
         : what === "bot" ? sceneBot() : what === "verified" ? scenePaid("VERIFIED", 1) : what === "second" ? scenePaid("SECOND", 3) : Promise.resolve({ error: "unknown" });
+      const out = JSON.stringify(await run);
       res.writeHead(200, { "content-type": "application/json" });
-      return res.end(JSON.stringify(await run));
+      return res.end(out);
     }
     if (req.url === "/outreach") {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
@@ -161,12 +167,14 @@ createServer(async (req, res) => {
       return res.end(builtPage(PAYOUT));
     }
     if ((req.url === "/api/try-bot" || req.url === "/api/try-verified") && req.method === "POST") {
+      const out = JSON.stringify(await (req.url === "/api/try-bot" ? tryBot() : tryVerified()));
       res.writeHead(200, { "content-type": "application/json" });
-      return res.end(JSON.stringify(await (req.url === "/api/try-bot" ? tryBot() : tryVerified())));
+      return res.end(out);
     }
     if (req.url === "/api/status") {
+      const body = JSON.stringify(await status());
       res.writeHead(200, { "content-type": "application/json" });
-      return res.end(JSON.stringify(await status()));
+      return res.end(body);
     }
     if (req.url === "/api/make-payer" && req.method === "POST") {
       const env = readAgentsEnv();
@@ -193,7 +201,7 @@ createServer(async (req, res) => {
     res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
     res.end(html);
   } catch (e) {
-    res.writeHead(500, { "content-type": "application/json" });
+    if (!res.headersSent) res.writeHead(500, { "content-type": "application/json" });
     res.end(JSON.stringify({ error: (e as Error).message }));
   }
 }).listen(8791, "127.0.0.1", () => console.log("Guide: http://localhost:8791 (open it in Chrome, where MetaMask is)"));
