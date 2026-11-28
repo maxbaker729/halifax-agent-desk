@@ -24,6 +24,18 @@ region). `X402_NETWORK=testnet`, `SELF_NETWORK=mainnet`.
   `{"matched":true,"count":1,"match_type":"exact"}`: the real Self registry check passes
 - Agent 235 on `GET /v1/house` → **402** with the price header
 
-## Paid answer, refusal, shared limit
+## First paid answer (2026-11-28 ~01:55 UTC)
 
-_(owed: the paid call needs the x402 key in the Fly secrets; the shared-limit demo needs a second Self agent)_
+`npm run demo:verified -- --url https://halifax-agent-desk.fly.dev "15 Hummingbird Lane, Hammonds Plains"`
+
+- Self agentId **235** (mainnet identity) → **HTTP 200**, the answer (assessed $694,300,
+  taxable $267,200, gap $427,100; tax now about $2,578–2,979, after a sale about $6,700–7,741)
+- Paid through Celo's facilitator (Sepolia): https://celo-sepolia.blockscout.com/tx/0xe39d0859800aadef97baae7b8f3c4690bd5d670599591b581911681feda5ecaf
+  — receipt success; USDC Transfer 0.01 from the test payer `0x741E…b5b7` to the
+  payout address `0x8f28…8F98`
+- `demo:bot` → **403**, no price shown
+- `/api/recent`: served (agent 235, Hammonds Plains, tx linked) and refused entries
+
+## Shared limit
+
+_(owed: needs a second Self agent of Max's, `npm run register:self -- --network mainnet --name second`)_
